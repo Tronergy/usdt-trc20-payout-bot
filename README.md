@@ -1,5 +1,7 @@
 # USDT TRC20 Payout Bot
 
+English | [中文](#中文) | [Русский](#русский)
+
 A Telegram bot that pays out USDT on TRON. A user asks for a withdrawal, you press Approve, and the bot rents the missing TRON energy, sends the USDT from your payout wallet and reports back when the block is final.
 
 Made by [Tronergy](https://tronergy.io/?utm_source=railway&utm_medium=template&utm_campaign=payout-bot), a TRON energy rental service. The bot orders energy from us. To use another provider, replace the function `rent` in [energy.py](energy.py).
@@ -64,5 +66,17 @@ One test stops the bot after every database write and every answer, restarts it,
 ## Not included
 
 No identity check, no AML check, no automatic deposits and no answer to whether you need a licence. You approve each payout yourself. An example that credits incoming USDT is in [aiogram-usdt-trc20](https://github.com/Tronergy/aiogram-usdt-trc20) (Russian comments).
+
+## 中文
+
+Telegram USDT（TRC20）提现机器人：用户申请提现，管理员点击 **Approve** 批准，机器人租用不足的波场能量，从出款钱包转出 USDT，区块最终确认后通知双方。每一步先写入数据库，重启后不会重复付款。
+
+这是主网真实资金，请先用 1 USDT 转给自己的地址测试，并保持较低限额。复制 `.env.example` 为 `.env`，填写四个必填项（机器人令牌、管理员 ID、单独出款钱包的私钥、Tronergy API 密钥），然后运行 `docker compose up -d --build`。机器人界面为英文。能量默认向 [Tronergy](https://tronergy.io/zh/?utm_source=github&utm_medium=repo&utm_campaign=payout-bot) 租用，可在 [energy.py](energy.py) 中替换。
+
+## Русский
+
+Телеграм-бот для выплат USDT TRC20: пользователь просит вывод, администратор нажимает **Approve**, бот арендует недостающую энергию TRON, отправляет USDT с кошелька для выплат и сообщает, когда блок окончательный. Каждый шаг сначала записывается в базу, поэтому после перезапуска бот не платит второй раз.
+
+Это настоящие деньги в основной сети: начните с 1 USDT на свой адрес и держите лимиты низкими. Скопируйте `.env.example` в `.env`, заполните четыре обязательных значения (токен бота, ID администраторов, ключ отдельного кошелька, API-ключ Tronergy) и запустите `docker compose up -d --build`. Интерфейс бота на английском. Энергию бот берёт у [Tronergy](https://tronergy.io/ru/?utm_source=github&utm_medium=repo&utm_campaign=payout-bot), поставщика можно заменить в [energy.py](energy.py). Нужен приём USDT или бот на русском: [aiogram-usdt-trc20](https://github.com/Tronergy/aiogram-usdt-trc20).
 
 [MIT](LICENSE)
