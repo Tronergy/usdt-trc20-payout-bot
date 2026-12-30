@@ -1,0 +1,12 @@
+services:
+  payout-bot:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    env_file: .env
+    environment:
+      BOT_DB: /data/bot.db
+    volumes:
+      - payout-data:/data
+volumes:
+  payout-data: {}

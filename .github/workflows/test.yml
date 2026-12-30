@@ -1,0 +1,22 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pip install -r requirements.txt pytest
+      - run: git clone -q https://github.com/Tronergy/tronergy-packages .mocks && git -C .mocks checkout -q e3ed0a6 && npm ci --prefix .mocks --ignore-scripts
+      - run: python -m pytest test_payouts.py
